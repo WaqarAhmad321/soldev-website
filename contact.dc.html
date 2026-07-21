@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0B0A;color:#F2F1EA;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}a{color:#F2F1EA;text-decoration:none}a:hover{color:#D6FF4B}::selection{background:#D6FF4B;color:#0B0B0A}input::placeholder,textarea::placeholder{color:#5C5B54}</style>
+</helmet>
+<dc-import name="SiteNav" active="contact" book-url="#booking" hint-size="100%,68px"></dc-import>
+
+<main style="padding-top:68px">
+  <section data-screen-label="Contact" style="max-width:1280px;margin:0 auto;padding:100px 32px 120px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:72px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div>
+          <p style="margin:0 0 24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9C9B92">Start a project</p>
+          <h1 style="margin:0;font-weight:600;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-0.04em;text-wrap:balance">Tell us what you\u2019re <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#D6FF4B">building.</em></h1>
+          <p style="margin:28px 0 0;font-size:17px;line-height:1.55;color:#B9B8AF;max-width:480px;text-wrap:pretty">A few lines is enough. We read everything ourselves and reply within one business day, usually faster.</p>
+        </div>
+        <div id="booking" style="scroll-margin-top:96px;border:1px solid rgba(214,255,75,.4);background:rgba(214,255,75,.05);padding:28px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D6FF4B">Prefer to talk?</span>
+          <p style="margin:0;font-size:15px;line-height:1.55;color:#C9C8BF">A 20-minute intro call. No pitch, no pressure. You describe the project, we tell you honestly whether we are the right team.</p>
+          <a href="{{bookingLink}}" style="align-self:flex-start;background:#D6FF4B;color:#0B0B0A;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:15px 24px;border-radius:2px" style-hover="background:#F2F1EA">Book an intro call</a>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5C5B54">{{bookingNote}}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.06em;color:#9C9B92">
+          <span>✉ {{email}}</span>
+          <span>◷ Lahore · PKT UTC+5 · Full EU overlap, part of the US day</span>
+          <span style="display:inline-flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:#D6FF4B;display:inline-block"></span>Available for new projects</span>
+        </div>
+      </div>
+
+      <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid rgba(214,255,75,.4);background:#131311;padding:48px 40px;display:flex;flex-direction:column;gap:18px">
+          <span style="font-size:40px;color:#D6FF4B">✓</span>
+          <h2 style="margin:0;font-weight:600;font-size:28px;letter-spacing:-0.02em">Got it.</h2>
+          <p style="margin:0;font-size:15.5px;line-height:1.6;color:#9C9B92">We\u2019ll reply within one business day. If it\u2019s urgent, book a call directly and skip the queue.</p>
+          <button onClick="{{reset}}" style="align-self:flex-start;background:none;border:1px solid rgba(242,241,234,.2);color:#9C9B92;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;cursor:pointer;border-radius:2px" style-hover="color:#F2F1EA;border-color:rgba(242,241,234,.4)">Send another</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+        <div style="border:1px solid rgba(242,241,234,.12);background:#131311;padding:40px;display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="f-name" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9C9B92">Name</label>
+            <input id="f-name" value="{{name}}" onChange="{{onName}}" placeholder="Your name" style="background:rgba(242,241,234,.05);border:1px solid rgba(242,241,234,.12);border-radius:4px;padding:13px 14px;color:#F2F1EA;font-family:'Archivo',sans-serif;font-size:15px;outline:none" style-focus="border-color:#D6FF4B"></input>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="f-email" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9C9B92">Email</label>
+            <input id="f-email" value="{{emailVal}}" onChange="{{onEmail}}" placeholder="you@company.com" style="background:rgba(242,241,234,.05);border:1px solid rgba(242,241,234,.12);border-radius:4px;padding:13px 14px;color:#F2F1EA;font-family:'Archivo',sans-serif;font-size:15px;outline:none" style-focus="border-color:#D6FF4B"></input>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="f-what" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9C9B92">What are you building?</label>
+            <textarea id="f-what" value="{{what}}" onChange="{{onWhat}}" rows="5" placeholder="The product, where it stands today, and what you need from us" style="background:rgba(242,241,234,.05);border:1px solid rgba(242,241,234,.12);border-radius:4px;padding:13px 14px;color:#F2F1EA;font-family:'Archivo',sans-serif;font-size:15px;outline:none;resize:vertical" style-focus="border-color:#D6FF4B"></textarea>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9C9B92">Budget range <span style="color:#5C5B54">(optional)</span></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{budgets}}" as="b" hint-placeholder-count="4">
+                <button onClick="{{b.pick}}" style="background:{{b.bg}};border:1px solid {{b.border}};color:{{b.color}};font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:9px 14px;border-radius:99px;cursor:pointer" style-hover="border-color:#D6FF4B">{{b.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <button onClick="{{submit}}" style="background:#D6FF4B;border:none;color:#0B0B0A;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:17px;cursor:pointer;border-radius:2px;margin-top:6px" style-hover="background:#F2F1EA">Send it</button>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5C5B54;text-align:center">Goes straight to us. No CRM, no drip campaign.</span>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+<dc-import name="ChatDock" book-url="#booking" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingLink&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Real details&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;hello@soldevs.dev&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Real details&quot;}}">
+class Component extends DCLogic {
+  state = { name: '', email: '', what: '', budget: '', sent: false };
+  renderVals() {
+    const budgets = ['Under $2k', '$2k–5k', '$5k–15k', '$15k+'].map(label => ({
+      label,
+      pick: () => this.setState(s => ({ budget: s.budget === label ? '' : label })),
+      bg: this.state.budget === label ? '#D6FF4B' : 'none',
+      color: this.state.budget === label ? '#0B0B0A' : '#9C9B92',
+      border: this.state.budget === label ? '#D6FF4B' : 'rgba(242,241,234,.16)'
+    }));
+    return {
+      bookingLink: this.props.bookingLink ?? '#booking',
+      bookingNote: this.props.bookingLink ? 'Opens our calendar' : 'Booking link goes here (Calendly / cal.com)',
+      email: this.props.email ?? 'hello@soldevs.dev',
+      sent: this.state.sent, notSent: !this.state.sent,
+      name: this.state.name, emailVal: this.state.email, what: this.state.what,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      onWhat: (e) => this.setState({ what: e.target.value }),
+      budgets,
+      submit: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false, name: '', email: '', what: '', budget: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

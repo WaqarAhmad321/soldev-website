@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0B0A;color:#F2F1EA;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}a{color:#F2F1EA;text-decoration:none}a:hover{color:#D6FF4B}::selection{background:#D6FF4B;color:#0B0B0A}</style>
+</helmet>
+<dc-import name="SiteNav" active="services" book-url="{{bookUrl}}" hint-size="100%,68px"></dc-import>
+
+<main style="padding-top:68px">
+  <section data-screen-label="Services header" style="max-width:1280px;margin:0 auto;padding:100px 32px 0">
+    <p style="margin:0 0 24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9C9B92">Services</p>
+    <h1 style="margin:0;font-weight:600;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-0.04em;max-width:980px;text-wrap:balance">Everything between the idea and a system that <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#D6FF4B">stays up.</em></h1>
+    <p style="margin:32px 0 0;font-size:18px;line-height:1.55;color:#B9B8AF;max-width:600px;text-wrap:pretty">Each service below follows the same shape: the problem you have, what we build, and proof we have done it before.</p>
+  </section>
+
+  <section data-screen-label="Service list" style="max-width:1280px;margin:80px auto 0;padding:0 32px 120px;display:flex;flex-direction:column">
+    <sc-for list="{{svc}}" as="s" hint-placeholder-count="7">
+      <article id="{{s.id}}" style="scroll-margin-top:96px;border-top:1px solid rgba(242,241,234,.12);padding:64px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D6FF4B">{{s.num}}</span>
+            <sc-if value="{{s.flag}}" hint-placeholder-val="{{ false }}">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(214,255,75,.12);color:#D6FF4B;padding:5px 10px;border-radius:99px">{{s.flag}}</span>
+            </sc-if>
+          </div>
+          <h2 style="margin:0;font-weight:600;font-size:clamp(28px,3.2vw,42px);letter-spacing:-0.03em;line-height:1.08;text-wrap:balance">{{s.name}}</h2>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6E6D64">{{s.tech}}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">The problem</span>
+            <p style="margin:0;font-size:15.5px;line-height:1.6;color:#C9C8BF;text-wrap:pretty">{{s.problem}}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">What we build</span>
+            <p style="margin:0;font-size:15.5px;line-height:1.6;color:#C9C8BF;text-wrap:pretty">{{s.solution}}</p>
+          </div>
+          <a href="{{s.proofHref}}" style="display:flex;flex-direction:column;gap:6px;border:1px solid rgba(242,241,234,.12);background:#131311;padding:18px 20px" style-hover="border-color:rgba(214,255,75,.5)">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#D6FF4B">Proof</span>
+            <span style="font-size:14.5px;line-height:1.5;color:#DDDCD3">{{s.proof}} →</span>
+          </a>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+<dc-import name="ChatDock" book-url="{{bookUrl}}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;contact.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      bookUrl: this.props.bookUrl ?? 'contact.dc.html',
+      svc: [
+        { id: 'web', num: '01', flag: '', name: 'Full-stack web products', tech: 'React · Next.js · MERN · TypeScript', problem: 'You need a complete product, not a frontend that waits six months for a backend. Split teams mean split accountability.', solution: 'One team owns the whole thing: data model, API, UI, and deployment. You get a working product your users can log into, not a handoff document.', proof: 'A production MERN SaaS, built end to end and still running', proofHref: 'work.dc.html#case-1' },
+        { id: 'backend', num: '02', flag: '', name: 'Backend & APIs', tech: 'Django · DRF · Node · Express · PostgreSQL', problem: 'Your API is the product. If it is slow, insecure, or badly designed, everything built on top inherits the damage.', solution: 'A designed API with a proper database schema, auth, and documentation. Deployed and load-tested, not handed over as a repo.', proof: 'A high-traffic Django API where we led backend and AWS DevOps', proofHref: 'work.dc.html#case-2' },
+        { id: 'devops', num: '03', flag: 'The differentiator', name: 'DevOps & cloud', tech: 'AWS · Docker · CI/CD · VPS · Nginx', problem: 'The code exists but nobody can deploy it safely. Every release is a manual, scary event. Or worse: it only runs on the developer\u2019s laptop.', solution: 'Dockerized services, a CI/CD pipeline, and production infrastructure sized to what you actually need. Push to main, it ships.', proof: 'The infra decisions behind a platform serving real traffic on AWS', proofHref: 'work.dc.html#case-3' },
+        { id: 'ai', num: '04', flag: '', name: 'AI integration', tech: 'Claude · RAG · Embeddings · Streaming', problem: 'Everyone wants AI in the product, but a thin wrapper around a model API breaks on real questions and real data.', solution: 'One AI capability done properly: RAG over your own data, a chatbot with guardrails, or an LLM feature wired into your existing app.', proof: 'The assistant on this site is the pattern: grounded answers, always a next step', proofHref: 'work.dc.html#case-4' },
+        { id: 'agents', num: '05', flag: 'Highest demand', name: 'AI agents & automation', tech: 'LangChain · LangGraph · n8n', problem: 'You have a repetitive workflow a person babysits daily. It should run itself, but agent demos rarely survive contact with production.', solution: 'A working agent or n8n automation, scoped to one job, tested against real inputs, and deployed where it runs on schedule.', proof: 'Our most requested package. Book a call and we will scope one for your workflow', proofHref: 'contact.dc.html' },
+        { id: 'mobile', num: '06', flag: '', name: 'Cross-platform mobile', tech: 'React Native · Expo · Store launch', problem: 'You need an app on both stores without paying for two native teams, and the store submission process eats teams alive.', solution: 'One React Native codebase, built and actually published. Store listings, signing, review process, all handled.', proof: 'An AI-integrated React Native app, live on the Play Store', proofHref: 'work.dc.html#case-4' },
+        { id: 'rescue', num: '07', flag: '', name: 'Production rescue', tech: 'Audit · Refactor · Deploy', problem: 'You built something with AI tools or a fast freelancer. It sort of works, but it falls over under real users and nobody can maintain it.', solution: 'We audit what exists, keep what is sound, rebuild what is not, and put it on real infrastructure with tests and a pipeline.', proof: 'Tell us what you have. We will be honest about what is salvageable', proofHref: 'contact.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

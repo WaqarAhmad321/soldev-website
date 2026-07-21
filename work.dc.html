@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0B0A;color:#F2F1EA;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}a{color:#F2F1EA;text-decoration:none}a:hover{color:#D6FF4B}::selection{background:#D6FF4B;color:#0B0B0A}</style>
+</helmet>
+<dc-import name="SiteNav" active="work" book-url="{{bookUrl}}" hint-size="100%,68px"></dc-import>
+
+<main style="padding-top:68px">
+  <section data-screen-label="Work header" style="max-width:1280px;margin:0 auto;padding:100px 32px 0">
+    <p style="margin:0 0 24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9C9B92">Work</p>
+    <h1 style="margin:0;font-weight:600;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-0.04em;max-width:980px;text-wrap:balance">Real projects, sanitized where NDAs <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#D6FF4B">require it.</em></h1>
+    <p style="margin:32px 0 0;font-size:18px;line-height:1.55;color:#B9B8AF;max-width:620px;text-wrap:pretty">Every case study here is a real project. Where a client can\u2019t be named, we describe the work and the outcome without naming them. Nothing is invented.</p>
+  </section>
+
+  <section data-screen-label="Case studies" style="max-width:1280px;margin:80px auto 0;padding:0 32px 120px;display:flex;flex-direction:column;gap:24px">
+    <sc-for list="{{cases}}" as="c" hint-placeholder-count="4">
+      <article id="{{c.id}}" style="scroll-margin-top:96px;border:1px solid rgba(242,241,234,.12);background:#0B0B0A;padding:52px 48px;display:flex;flex-direction:column;gap:36px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D6FF4B">{{c.kind}}</span>
+            <h2 style="margin:0;font-weight:600;font-size:clamp(28px,3.4vw,44px);letter-spacing:-0.03em;line-height:1.08;text-wrap:balance">{{c.title}}</h2>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5C5B54;padding-top:6px">{{c.stack}}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(242,241,234,.12);border:1px solid rgba(242,241,234,.12)">
+          <div style="background:#131311;padding:24px 22px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">Goal</span>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#C9C8BF;text-wrap:pretty">{{c.goal}}</p>
+          </div>
+          <div style="background:#131311;padding:24px 22px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">Our role</span>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#C9C8BF;text-wrap:pretty">{{c.role}}</p>
+          </div>
+          <div style="background:#131311;padding:24px 22px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">The constraint</span>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#C9C8BF;text-wrap:pretty">{{c.constraint}}</p>
+          </div>
+          <div style="background:#131311;padding:24px 22px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#D6FF4B">The outcome</span>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#F2F1EA;text-wrap:pretty">{{c.outcome}}</p>
+          </div>
+        </div>
+        <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:#6E6D64">{{c.note}}</p>
+      </article>
+    </sc-for>
+    <div style="border:1px solid rgba(242,241,234,.12);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <p style="margin:0;font-size:17px;color:#C9C8BF;max-width:520px;text-wrap:pretty">Have a project that looks like one of these? The next case study could be yours.</p>
+      <a href="{{bookUrl}}" style="background:#D6FF4B;color:#0B0B0A;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:16px 26px;border-radius:2px;white-space:nowrap" style-hover="background:#F2F1EA">Book an intro call</a>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+<dc-import name="ChatDock" book-url="{{bookUrl}}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;contact.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      bookUrl: this.props.bookUrl ?? 'contact.dc.html',
+      cases: [
+        { id: 'case-1', kind: 'SaaS · Full ownership', title: 'A production MERN SaaS, built and kept running', stack: 'MongoDB · Express · React · Node · Docker · VPS',
+          goal: 'Take a SaaS idea to a deployed product real customers could sign up for.',
+          role: 'The whole system: data model, API, frontend, and all deployment infrastructure.',
+          constraint: 'A solo-scale budget. No room for a separate DevOps hire or managed-everything cloud bills.',
+          outcome: 'Dockerized and deployed to a VPS with a CI/CD pipeline. Push to main deploys. It has stayed up and stable without babysitting.',
+          note: 'ARCHITECTURE: React SPA → Express API → MongoDB, all containerized, reverse-proxied behind Nginx, deployed via CI/CD to a hardened VPS.' },
+        { id: 'case-2', kind: 'Backend · Scale', title: 'High-traffic Django API, backend and DevOps lead', stack: 'Django · DRF · PostgreSQL · AWS',
+          goal: 'Keep a production API fast and reliable as real traffic grew.',
+          role: 'Led backend development and AWS DevOps. Owned the infra decisions.',
+          constraint: 'Live users from day one. Every change shipped against real traffic, not a staging fantasy.',
+          outcome: 'The API served high traffic in production. The lead role covered both the code and the infrastructure it ran on.',
+          note: 'CLIENT UNDER NDA: the work and outcome are described without naming the product.' },
+        { id: 'case-3', kind: 'Platform · Technical lead', title: 'Django + AWS platform build, architecture owned end to end', stack: 'Django · AWS · Docker · CI/CD',
+          goal: 'Stand up a platform on AWS with an architecture that would not need rebuilding in a year.',
+          role: 'Technical lead. Architecture decisions, backend build, and the AWS setup.',
+          constraint: 'Decisions made early had to hold: the team building on top could not afford re-platforming.',
+          outcome: 'The platform shipped on the architecture as designed. Ownership meant no gaps between the design on paper and the system in production.',
+          note: 'CLIENT UNDER NDA: architecture details shared in conversation where permitted.' },
+        { id: 'case-4', kind: 'Mobile · End to end', title: 'AI-integrated React Native app, published to the Play Store', stack: 'React Native · Expo · LLM integration',
+          goal: 'Build a mobile app with an AI feature and get it into users\u2019 hands through the store.',
+          role: 'End to end: the app, the AI integration, and the entire store submission.',
+          constraint: 'Store review is unforgiving. The launch, signing, and listing had to be handled, not just the code.',
+          outcome: 'The app is live on the Play Store. End to end means end to end: from first commit to a public store listing.',
+          note: 'PROOF: a public store listing. Link available on request.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

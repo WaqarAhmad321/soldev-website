@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0B0B0A;color:#F2F1EA;font-family:'Archivo',sans-serif}a{color:#F2F1EA;text-decoration:none}a:hover{color:#D6FF4B}@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}</style>
+</helmet>
+<div>
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:100px;right:24px;z-index:960;width:378px;max-width:calc(100vw - 48px);height:540px;max-height:calc(100vh - 140px);background:#131311;border:1px solid rgba(242,241,234,.14);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.55)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(242,241,234,.1)">
+        <div style="display:flex;align-items:center;gap:9px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#D6FF4B;animation:pulseDot 2.4s ease-in-out infinite"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2F1EA">SolDevs assistant</span>
+        </div>
+        <button onClick="{{toggle}}" style="background:none;border:none;color:#9C9B92;font-size:18px;cursor:pointer;padding:2px 6px;line-height:1" style-hover="color:#F2F1EA">×</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div style="align-self:flex-start;max-width:88%;background:rgba(242,241,234,.06);border:1px solid rgba(242,241,234,.08);border-radius:8px 8px 8px 2px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#DDDCD3">Ask me anything about how we work, what we build, or your project.</div>
+        <sc-for list="{{msgs}}" as="m" hint-placeholder-count="0">
+          <div style="display:flex;justify-content:{{m.justify}}">
+            <div style="max-width:88%;background:{{m.bg}};border:1px solid {{m.border}};border-radius:{{m.radius}};padding:10px 13px;font-size:13.5px;line-height:1.5;color:{{m.color}};white-space:pre-line">{{m.text}}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{showChips}}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+            <sc-for list="{{chips}}" as="chip" hint-placeholder-count="4">
+              <button onClick="{{chip.send}}" style="background:none;border:1px solid rgba(214,255,75,.35);color:#D6FF4B;font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 12px;border-radius:99px;cursor:pointer;text-align:left" style-hover="background:rgba(214,255,75,.1)">{{chip.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <div style="padding:12px 14px;border-top:1px solid rgba(242,241,234,.1);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:8px">
+          <input value="{{input}}" onChange="{{onInput}}" onKeyDown="{{onKey}}" placeholder="Describe your project…" style="flex:1;background:rgba(242,241,234,.05);border:1px solid rgba(242,241,234,.12);border-radius:6px;padding:10px 12px;color:#F2F1EA;font-family:'Archivo',sans-serif;font-size:13.5px;outline:none"></input>
+          <button onClick="{{send}}" style="background:rgba(242,241,234,.08);border:1px solid rgba(242,241,234,.14);color:#F2F1EA;border-radius:6px;padding:0 14px;cursor:pointer;font-size:15px" style-hover="background:#D6FF4B;color:#0B0B0A">→</button>
+        </div>
+        <a href="{{bookUrl}}" style="display:block;text-align:center;background:#D6FF4B;color:#0B0B0A;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:11px;border-radius:4px" style-hover="background:#F2F1EA;color:#0B0B0A">Book an intro call</a>
+      </div>
+    </div>
+  </sc-if>
+  <button onClick="{{toggle}}" style="position:fixed;bottom:24px;right:24px;z-index:950;display:flex;align-items:center;gap:10px;background:#131311;border:1px solid rgba(242,241,234,.16);color:#F2F1EA;border-radius:99px;padding:14px 20px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 12px 32px rgba(0,0,0,.45)" style-hover="border-color:rgba(214,255,75,.5)">
+    <span style="width:8px;height:8px;border-radius:50%;background:#D6FF4B;animation:pulseDot 2.4s ease-in-out infinite"></span>
+    Ask us
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;440px&quot;,&quot;height&quot;:&quot;700px&quot;},&quot;bookUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;contact.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { open: false, msgs: [], input: '' };
+  componentDidMount() {
+    this._opener = () => this.setState({ open: true });
+    window.addEventListener('soldevs-open-chat', this._opener);
+  }
+  componentWillUnmount() { window.removeEventListener('soldevs-open-chat', this._opener); }
+  push(role, text) {
+    this.setState(s => ({ msgs: [...s.msgs, { role, text }] }));
+  }
+  answer(text) { setTimeout(() => this.push('a', text), 450); }
+  renderVals() {
+    const CANNED = [
+      ['What do you build?', 'End to end: full-stack web products (React, Next.js, MERN), backends and APIs (Django, Node), AI features and agents (RAG, LangChain, n8n), and React Native mobile apps.\n\nThe part most studios skip: we also deploy it. AWS, Docker, CI/CD, and the infrastructure that keeps it live.'],
+      ['How do you work with clients?', 'Five steps, no surprises:\n1. Understand the outcome, not just the task.\n2. Scope in writing before any money moves.\n3. Build in milestones, with updates before you ask.\n4. Deploy it and keep it running.\n5. You always know where the project stands.'],
+      ['Can you fix my AI-built app?', 'Yes, that is one of our packages. We take AI-built or vibe-coded apps and make them production-ready: real architecture, tests, deployment, and infrastructure that survives real users.\n\nSend a repo link or a description and we can scope it.'],
+      ['What would my project cost?', 'Two shapes: fixed-scope packages (an MVP build, an API, an AI feature, a deployment) or retainer/hourly for ongoing work.\n\nA real number needs a real conversation. Book a short intro call and we will scope it in writing.']
+    ];
+    const chips = CANNED.map(([label, reply]) => ({
+      label,
+      send: () => { this.push('u', label); this.answer(reply); }
+    }));
+    return {
+      open: this.state.open,
+      toggle: () => this.setState(s => ({ open: !s.open })),
+      msgs: this.state.msgs.map(m => m.role === 'u'
+        ? { text: m.text, justify: 'flex-end', bg: '#D6FF4B', border: '#D6FF4B', color: '#0B0B0A', radius: '8px 8px 2px 8px' }
+        : { text: m.text, justify: 'flex-start', bg: 'rgba(242,241,234,.06)', border: 'rgba(242,241,234,.08)', color: '#DDDCD3', radius: '8px 8px 8px 2px' }),
+      showChips: this.state.msgs.length === 0,
+      chips,
+      input: this.state.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') this.doSend(); },
+      send: () => this.doSend(),
+      bookUrl: this.props.bookUrl ?? 'contact.dc.html'
+    };
+  }
+  doSend() {
+    const t = this.state.input.trim();
+    if (!t) return;
+    this.push('u', t);
+    this.setState({ input: '' });
+    this.answer('Good question. I am a preview build, so I will keep it honest: the live assistant is being wired up now.\n\nThe fastest real answer is a short intro call, or tell us what you are building on the contact page.');
+  }
+}
+</script>
+</body>
+</html>

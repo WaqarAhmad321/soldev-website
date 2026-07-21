@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>body{margin:0;background:#0B0B0A;color:#F2F1EA;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}a{color:#F2F1EA;text-decoration:none}a:hover{color:#D6FF4B}::selection{background:#D6FF4B;color:#0B0B0A}</style>
+</helmet>
+<dc-import name="SiteNav" active="about" book-url="{{bookUrl}}" hint-size="100%,68px"></dc-import>
+
+<main style="padding-top:68px">
+  <section data-screen-label="About header" style="max-width:1280px;margin:0 auto;padding:100px 32px 0">
+    <p style="margin:0 0 24px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9C9B92">About</p>
+    <h1 style="margin:0;font-weight:600;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-0.04em;max-width:1000px;text-wrap:balance">A studio small enough that you talk to the people <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#D6FF4B">doing the work.</em></h1>
+    <p style="margin:32px 0 0;font-size:18px;line-height:1.55;color:#B9B8AF;max-width:640px;text-wrap:pretty">SolDevs exists because too many projects die between the demo and production. We saw it from the inside: good code, no deployment story, and clients paying twice for the same product. So we built a studio around finishing.</p>
+  </section>
+
+  <section data-screen-label="Team" style="max-width:1280px;margin:90px auto 0;padding:0 32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px">
+      <div style="border:1px solid rgba(242,241,234,.12);display:flex;flex-direction:column">
+        <div style="height:360px"><image-slot id="photo-waqar" shape="rect" placeholder="Drop Waqar's photo"></image-slot></div>
+        <div style="padding:28px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <h2 style="margin:0;font-weight:600;font-size:26px;letter-spacing:-0.02em">Waqar Ahmad <span style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#9C9B92;font-size:22px">and team</span></h2>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D6FF4B">Technology &amp; delivery</span>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#9C9B92;text-wrap:pretty">Full-stack, backend, DevOps, and AI. Has led backend and DevOps on high-traffic production products, shipped full products solo, and published a mobile app end to end. If it is in your stack, he has probably deployed it.</p>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6E6D64">Django · Node · React · AWS · Docker · LangChain</span>
+        </div>
+      </div>
+      <div style="border:1px solid rgba(242,241,234,.12);display:flex;flex-direction:column">
+        <div style="height:360px"><image-slot id="photo-zoha" shape="rect" placeholder="Drop Zoha's photo"></image-slot></div>
+        <div style="padding:28px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <h2 style="margin:0;font-weight:600;font-size:26px;letter-spacing:-0.02em">Zoha Waheed</h2>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D6FF4B">Client partnership</span>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#9C9B92;text-wrap:pretty">Owns communication, scoping, and delivery management. Her job is making sure what gets built matches what you actually need, and that you never have to chase us for a status update.</p>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6E6D64">Scoping · Milestones · Communication cadence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Direct advantage" style="max-width:1280px;margin:110px auto 0;padding:0 32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:start">
+      <h2 style="margin:0;font-weight:600;font-size:clamp(30px,3.8vw,50px);letter-spacing:-0.03em;line-height:1.08;text-wrap:balance">Why two people beats a <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:#D6FF4B">forty-person agency.</em></h2>
+      <div style="display:flex;flex-direction:column;gap:22px;padding-top:6px">
+        <p style="margin:0;font-size:16.5px;line-height:1.6;color:#C9C8BF;text-wrap:pretty">At a big agency you meet a salesperson, sign with an account manager, and your code gets written by whoever is free that quarter. Here, the engineer who builds your product and the person who runs your project are on every call, from the first one.</p>
+        <p style="margin:0;font-size:16.5px;line-height:1.6;color:#C9C8BF;text-wrap:pretty">That means decisions get made in the meeting, not two escalations later. It also means nobody can hide from a mistake. We would not have it any other way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Facts" style="max-width:1280px;margin:100px auto 0;padding:0 32px 120px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(242,241,234,.12);border:1px solid rgba(242,241,234,.12)">
+      <div style="background:#131311;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">Based in</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Lahore, Pakistan</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9C9B92">PKT · UTC+5</span>
+      </div>
+      <div style="background:#131311;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">Working with</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Clients worldwide</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9C9B92">Full EU overlap · Part of the US day</span>
+      </div>
+      <div style="background:#131311;padding:32px 28px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5C5B54">Best for</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Founders, SaaS teams, agencies</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9C9B92">First products · Backend/infra · Delivery partner</span>
+      </div>
+      <div style="background:#D6FF4B;padding:32px 28px;display:flex;flex-direction:column;gap:10px;color:#0B0B0A">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(11,11,10,.55)">Status</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Available for new projects</span>
+        <a href="{{bookUrl}}" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0B0B0A;text-decoration:underline" style-hover="color:rgba(11,11,10,.6)">Book an intro call →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
+<dc-import name="ChatDock" book-url="{{bookUrl}}" hint-size="0px,0px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;contact.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { bookUrl: this.props.bookUrl ?? 'contact.dc.html' };
+  }
+}
+</script>
+</body>
+</html>
